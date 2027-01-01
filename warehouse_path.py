@@ -47,6 +47,8 @@ def construct_path(start,goal):
             probs.append(tau*eta)
         probs=np.array(probs)
         probs/=probs.sum()
+        # Keep exploration alive instead of locking into an early route.
+        probs=0.8*probs+0.2/len(nbrs)
         nxt=np.random.choice(nbrs,p=probs)
         visited.add(nxt)
         path.append(nxt)
